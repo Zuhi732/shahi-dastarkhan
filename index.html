@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Shahi Dastarkhan - Authentic Biryani</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Inter:wght@400;600&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      body {
+        font-family: "Inter", sans-serif;
+        background-color: #111827;
+      }
+      h1,
+      h2,
+      h3 {
+        font-family: "Playfair Display", serif;
+      }
+      .reveal {
+        opacity: 0;
+        transform: translateY(30px);
+        transition: opacity 0.8s ease-out, transform 0.6s ease-out;
+      }
+      .reveal.active {
+        opacity: 1;
+        transform: translateY(0);
+      }
+      .gradient-text {
+        background: linear-gradient(to right, #60a5fa, #a78bfa);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+      }
+      .nav-link {
+        position: relative;
+        padding-bottom: 4px;
+      }
+      .nav-link::after {
+        content: "";
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        width: 100%;
+        height: 2px;
+        background: linear-gradient(to right, #60a5fa, #a78bfa);
+        transform: scaleX(0);
+        transform-origin: left;
+        transition: transform 0.3s ease-out;
+      }
+      .nav-link:hover::after,
+      .nav-link.active::after {
+        transform: scaleX(1);
+      }
+
+      /* New Floating Animation for the image */
+      @keyframes float {
+        0%,
+        100% {
+          transform: translateY(0px);
+        }
+        50% {
+          transform: translateY(-20px);
+        }
+      }
+      .animate-float {
+        animation: float 6s ease-in-out infinite;
+      }
+    </style>
+  </head>
+  <body class="text-white">
+    <header class="bg-black/30 backdrop-blur-md sticky top-0 z-50">
+      <nav
+        class="container mx-auto px-6 py-4 flex justify-between items-center"
+      >
+        <a href="index.html" class="text-3xl font-bold gradient-text"
+          >Shahi Dastarkhan</a
+        >
+        <div class="hidden md:flex items-center space-x-8">
+          <a href="index.html" class="nav-link active text-blue-400 font-bold"
+            >Home</a
+          >
+          <a href="menu.html" class="nav-link hover:text-blue-400 transition"
+            >Menu</a
+          >
+          <a href="course.html" class="nav-link hover:text-blue-400 transition"
+            >Courses</a
+          >
+          <a href="contact.html" class="nav-link hover:text-blue-400 transition"
+            >Order Now</a
+          >
+        </div>
+        <div class="md:hidden flex items-center gap-4">
+          <a href="menu.html" class="relative hover:text-blue-400 transition"
+            ><i class="fa-solid fa-shopping-cart text-xl"></i
+          ></a>
+          <button id="menu-btn" class="text-2xl">
+            <i class="fa-solid fa-bars"></i>
+          </button>
+        </div>
+      </nav>
+      <div id="mobile-menu" class="hidden md:hidden">
+        <a href="index.html" class="block text-center py-3 hover:bg-gray-800"
+          >Home</a
+        ><a href="menu.html" class="block text-center py-3 hover:bg-gray-800"
+          >Menu</a
+        ><a href="course.html" class="block text-center py-3 hover:bg-gray-800"
+          >Courses</a
+        ><a href="contact.html" class="block text-center py-3 hover:bg-gray-800"
+          >Order Now</a
+        >
+      </div>
+    </header>
+
+    <main>
+      <section
+        class="container mx-auto px-6 py-20 md:py-32 flex flex-col md:flex-row items-center overflow-hidden"
+      >
+        <div class="md:w-1/2 text-center md:text-left reveal">
+          <h1 class="text-5xl md:text-7xl font-bold leading-tight">
+            The Royal Taste of <br /><span class="gradient-text"
+              >Authentic Biryani</span
+            >
+          </h1>
+          <p class="mt-6 text-lg text-gray-300 max-w-lg">
+            Experience the legacy of royal kitchens with every grain. Our
+            biryani is slow-cooked to perfection with secret spices and the
+            finest ingredients.
+          </p>
+          <a
+            href="menu.html"
+            class="mt-8 inline-block bg-gradient-to-r from-blue-500 to-purple-600 px-10 py-4 rounded-md font-semibold hover:opacity-90 transition shadow-lg"
+            >View Full Menu</a
+          >
+        </div>
+
+        <div
+          class="md:w-1/2 mt-20 md:mt-0 flex justify-center items-center reveal"
+        >
+          <div class="relative">
+            <div
+              class="absolute inset-0 bg-gradient-to-r from-blue-600 to-purple-700 rounded-full blur-3xl opacity-40"
+            ></div>
+            <img
+              src="image/hero-biryani.webp.png"
+              alt="A delicious platter of Biryani"
+              class="relative w-80 h-80 md:w-96 md:h-96 object-cover rounded-full shadow-2xl border-4 border-blue-500/30 animate-float"
+            />
+          </div>
+        </div>
+      </section>
+
+      <section class="py-20 bg-gray-900">
+        <div class="container mx-auto px-6 text-center">
+          <div
+            class="bg-gradient-to-r from-blue-900/50 to-purple-900/50 p-10 rounded-xl border border-blue-500/30 reveal"
+          >
+            <h2 class="text-4xl font-bold">Special Offer This Week!</h2>
+            <p class="mt-4 text-lg text-gray-300">
+              Get a
+              <span class="font-bold text-yellow-300 text-2xl">FREE Kabab</span>
+              plate with every order of Kacchi Biryani.
+            </p>
+            <p class="text-sm text-gray-400 mt-2">
+              Offer valid until this Sunday. No coupon code required.
+            </p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="bg-black py-8">
+      <div class="container mx-auto text-center text-gray-400">
+        <p>&copy; 2025 Shahi Dastarkhan. All Rights Reserved.</p>
+      </div>
+    </footer>
+
+    <script>
+      const menuBtn = document.getElementById("menu-btn");
+      const mobileMenu = document.getElementById("mobile-menu");
+      menuBtn.addEventListener("click", () =>
+        mobileMenu.classList.toggle("hidden")
+      );
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) entry.target.classList.add("active");
+          });
+        },
+        { threshold: 0.1 }
+      );
+      document
+        .querySelectorAll(".reveal")
+        .forEach((el) => observer.observe(el));
+    </script>
+  </body>
+</html>
